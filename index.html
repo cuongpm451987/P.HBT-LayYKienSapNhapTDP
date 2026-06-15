@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu lấy ý kiến điện tử - Phường Hai Bà Trưng</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background-color: #f0f2f5; 
+            margin: 0; 
+            padding: 20px; 
+            color: #333; 
+            position: relative; /* Thêm dòng này để cố định nền */
+        }
+        
+        /* --- ĐOẠN CSS TẠO ẢNH NỀN MỜ --- */
+       body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('anh-nen'); /* Nhớ đảm bảo đúng tên hoặc link ảnh của bạn */
+            background-size: 500px; /* Chỉnh kích thước ảnh tại đây */
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.2; /* Độ rõ của ảnh (từ 0.1 đến 1.0) */
+            
+            /* 2 DÒNG QUAN TRỌNG NHẤT ĐỂ ẢNH HIỆN LÊN TRƯỚC: */
+            z-index: 9999; /* Đẩy ảnh lên lớp trên cùng, đè lên mọi thứ */
+            pointer-events: none; /* Xuyên qua ảnh để người dùng vẫn click và gõ chữ được */
+        }
+
+        /* Chỉnh lại background-color thành dạng rgba để khung hơi trong suốt, giúp thấy ảnh nền */
+        .container { 
+            max-width: 600px; 
+            background-color: rgba(255, 255, 255, 0.92); 
+            margin: 0 auto; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            backdrop-filter: blur(4px); /* Làm mờ nhẹ phần ảnh nền bị đè lên */
+        }
+        
+        .header { text-align: center; border-bottom: 2px solid #da251d; padding-bottom: 15px; margin-bottom: 20px; }
+        .header h2 { color: #da251d; margin: 0; font-size: 22px; text-transform: uppercase; }
+        .content-section { background-color: rgba(248, 249, 250, 0.8); padding: 15px; border-left: 4px solid #0056b3; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; }
+        input[type="text"], input[type="tel"], select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; background-color: rgba(255, 255, 255, 0.9); }
+        .radio-group { display: flex; flex-direction: column; gap: 10px; }
+        .radio-item { display: flex; align-items: center; background: rgba(248, 249, 250, 0.8); padding: 10px; border-radius: 4px; border: 1px solid #ddd; cursor: pointer; }
+        .btn-submit { background-color: #da251d; color: white; border: none; padding: 12px 20px; font-size: 16px; font-weight: bold; border-radius: 4px; width: 100%; cursor: pointer; transition: 0.3s; }
+        .btn-submit:hover { background-color: #b81d16; }
+        .btn-submit:disabled { background-color: #ccc; cursor: not-allowed; }
+        #result-box { display: none; margin-top: 25px; padding: 20px; background-color: #e8f5e9; border: 1px solid #c8e6c9; border-radius: 4px; text-align: center; }
+        .success-icon { color: #2e7d32; font-size: 40px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>UBND PHƯỜNG HAI BÀ TRƯNG</h2>
+        <p>PHIẾU LẤY Ý KIẾN ĐẠI DIỆN HỘ GIA ĐÌNH</p>
+    </div>
+
+    <div class="content-section">
+        <strong>Nội dung:</strong> Phiếu lấy ý kiến đại diện hộ gia đình về việc thành lập, sắp xếp tổ dân phố trên địa bàn phường Hai Bà Trưng<br>
+        <strong>Tài liệu đính kèm:</strong> <a href="https://drive.google.com/drive/folders/1rA8VwFIJ6jfPhjggr2dF1BsbXj1uCfbr?usp=sharing" style="color: #0056b3; font-weight: bold;">📄 Xem phương án sáp nhập tại đây</a>
+    </div>
+
+    <form id="votingForm">
+        <div class="form-group">
+            <label>1. Họ và tên chủ hộ (hoặc người đại diện): *</label>
+            <input type="text" name="fullname" id="fullname" placeholder="Nhập họ và tên..." required oninput="this.value = this.value.replace(/[0-9]/g, '')">
+        </div>
+
+        <div class="form-group">
+            <label>2. Địa chỉ hộ gia đình (ghi cụ thể số nhà, địa chỉ): *</label>
+            <input type="text" name="phone" placeholder="Nhập địa chỉ..." required>
+        </div>
+
+        <div class="form-group">
+            <label>3. Thuộc Tổ dân phố: *</label>
+            <select name="to_dan_pho" required>
+                <option value="" disabled selected>-- Chọn Tổ dân phố --</option>
+                <script>
+                    for (let i = 1; i <= 40; i++) document.write(`<option value="Tổ ${i}">Tổ ${i}</option>`);
+                </script>
+                <option value="Tổ 40A">Tổ 40A</option>
+                <script>
+                    for (let i = 41; i <= 60; i++) document.write(`<option value="Tổ ${i}">Tổ ${i}</option>`);
+                </script>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>4. Ý kiến biểu quyết của đại diện hộ gia đình: *</label>
+            <div class="radio-group">
+                <label class="radio-item"><input type="radio" name="vote_option" value="Đồng ý" required> Đồng ý</label>
+                <label class="radio-item"><input type="radio" name="vote_option" value="Không đồng ý"> Không đồng ý</label>
+                <label class="radio-item"><input type="radio" name="vote_option" value="Ý kiến khác"> Có ý kiến khác</label>
+            </div>
+        </div>
+
+        <div class="form-group" id="otherOpinionBox" style="display:none;">
+            <label>Chi tiết ý kiến khác:</label>
+            <textarea name="otherText" rows="3" placeholder="Nhập ý kiến tại đây..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">GỬI Ý KIẾN</button>
+    </form>
+
+    <div id="result-box">
+        <div class="success-icon">✔️</div>
+        <h3 style="color: #2e7d32;">Gửi ý kiến thành công!</h3>
+        <p>Hệ thống đã ghi nhận ý kiến từ công dân: <strong id="res-name"></strong>.</p>
+        <p>Dữ liệu đã được tự động chuyển về hệ thống tổng hợp kết quả của phòng Văn hóa - Xã hội phường Hai Bà Trưng.</p>
+    </div>
+</div>
+
+<script>
+    // Hiện khung nhập ý kiến khác
+    document.querySelectorAll('input[name="vote_option"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            document.getElementById('otherOpinionBox').style.display = this.value === 'Ý kiến khác' ? 'block' : 'none';
+        });
+    });
+
+    // Xử lý gửi dữ liệu
+    document.getElementById('votingForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.innerText = 'ĐANG GỬI DỮ LIỆU...';
+        submitBtn.disabled = true;
+
+        const formData = new FormData(this);
+        
+        // Cần đảm bảo link Web App đang hoạt động bình thường
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzjahIOYg9236AipILtkyHBrUEg5uq03vjeeNPFww-2Agr4G3hq5iToEAVcCH7PIEp6/exec';
+
+        fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' })
+            .then(response => {
+                document.getElementById('votingForm').style.display = 'none';
+                document.getElementById('result-box').style.display = 'block';
+                document.getElementById('res-name').innerText = formData.get('fullname');
+            })
+            .catch(error => {
+                alert('Lỗi mạng, vui lòng thử lại!');
+                submitBtn.innerText = 'GỬI Ý KIẾN';
+                submitBtn.disabled = false;
+            });
+    });
+</script>
+
+</body>
+</html>
